@@ -4,6 +4,7 @@
             "app\\": "app/"}
     },
     "require": {
-        "ramsey/uuid": "^4.9"
+        "ramsey/uuid": "^4.9",
+        "fabiojr933/php-flash-messages": "^1.0"
     }
 }

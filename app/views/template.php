@@ -25,6 +25,8 @@
    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
 
 </head>
+
+
 <body class="hold-transition sidebar-mini layout-fixed"> 
 <div class="wrapper">
   <div class="preloader flex-column justify-content-center align-items-center">

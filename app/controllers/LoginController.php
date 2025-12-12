@@ -5,13 +5,16 @@ namespace app\controllers;
 use app\core\Controller;
 use Ramsey\Uuid\Uuid;
 use app\models\Usuario;
+use Fabiojr933\PhpFlashMessages\Messages;
 
 class LoginController extends Controller
 {
    private $dao;
+   private $flash;
    public function __construct()
    {
       $this->dao = new Usuario();
+      $this->flash = new Messages();
    }
    public function index()
    {
@@ -37,15 +40,15 @@ class LoginController extends Controller
          $usuario->ativo      = 'S';
 
          if (isVazio($usuario->nome) || isVazio($usuario->senha) || isVazio($usuario->email)) {
-            setFlash('error', 'Preencha todos os campos!');
+            $this->flash->setFlash('error', 'Preencha todos os campos!');
             $this->redirect(URL_BASE . 'login/cadastrar');
          }
 
          $this->dao->criarUsuario($usuario);
-         setFlash('success', 'Usuario cadastrado com sucesso!');
+         $this->flash->setFlash('success', 'Usuario cadastrado com sucesso!');
          $this->redirect(URL_BASE . 'login');
       } catch (\Throwable $th) {
-         setFlash('error', 'Ocorreu um erro! ' . $th->getMessage());
+         $this->flash->setFlash('error', 'Ocorreu um erro! ' . $th->getMessage());
          $this->redirect(URL_BASE . 'login/cadastrar');
       }
    }
@@ -59,20 +62,20 @@ class LoginController extends Controller
          $dados = $this->dao->autenticar($usuario);
 
          if (empty($dados)) {
-            setFlash('error', 'Usuário não encontrado!');
+            $this->flash->setFlash('error', 'Usuário não encontrado!');
             $this->redirect(URL_BASE . 'login');
          }
 
          if ($dados->senha !== $usuario->senha) {
-            setFlash('error', 'Senha incorreta!');
+            $this->flash->setFlash('error', 'Senha incorreta!');
             $this->redirect(URL_BASE . 'login');
          }
 
          $_SESSION['SESSION_LOGIN'] = $dados;
-       //  setFlash('success', 'Bem vindo(a) ' . $dados->nome . '!');
+         $this->flash->setFlash('success', 'Bem vindo(a) ' . $dados->nome . '!');
          $this->redirect(URL_BASE . 'dashboard');
       } catch (\Throwable $th) {
-         setFlash('error', 'Erro interno: ' . $th->getMessage());
+         $this->flash->setFlash('error', 'Erro interno: ' . $th->getMessage());
          $this->redirect(URL_BASE . 'login');
       }
    }

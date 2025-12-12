@@ -12,24 +12,32 @@
 </head>
 
 <body class="hold-transition login-page">
+<?php
+require 'vendor/autoload.php';
+use Fabiojr933\PhpFlashMessages\Messages;
+$flash = new Messages();
+?>
 
-<?php if ($msg = getFlash('success')): ?>
-<div class="alert alert-primary alert-dismissible fade show" role="alert">
-    <i class="fas fa-check-circle"></i> <?= $msg ?>
-    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-        <span aria-hidden="true">&times;</span>
-    </button>
-</div>
-<?php endif; ?>
 
-<?php if ($msg = getFlash('error')): ?>
-<div class="alert alert-danger alert-dismissible fade show" role="alert">
-    <i class="fas fa-exclamation-circle"></i> <?= $msg ?>
-    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-        <span aria-hidden="true">&times;</span>
-    </button>
-</div>
-<?php endif; ?>
+<!-- Exibir mensagens -->
+    <?php if ($flash->hasFlash('success')): ?>
+        <div class="alert alert-primary alert-dismissible fade show" role="alert">
+            <?= $flash->getFlash('success'); ?>
+           <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+             <span aria-hidden="true">&times;</span>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($flash->hasFlash('error')): ?>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <?= $flash->getFlash('error'); ?>
+           <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+             <span aria-hidden="true">&times;</span>
+        </div>
+    <?php endif; ?>
+
+
+
 
     <div class="login-box">
         <div class="card card-outline card-primary">
